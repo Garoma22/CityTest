@@ -1,5 +1,6 @@
 package com.citylist.db;
 
+import com.citylist.db.postgresql.entity.CityEntity;
 import com.citylist.service.dto.CityDto;
 import com.citylist.service.dto.CitySearchDto;
 import lombok.NonNull;

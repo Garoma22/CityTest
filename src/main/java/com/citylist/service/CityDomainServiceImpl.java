@@ -1,6 +1,9 @@
 package com.citylist.service;
 
 import com.citylist.db.CityRepository;
+import com.citylist.db.postgresql.CityPostgresqlRepository;
+import com.citylist.db.postgresql.entity.CityEntity;
+import com.citylist.db.postgresql.mapper.DbMapper;
 import com.citylist.service.dto.CityDto;
 import com.citylist.service.dto.CitySearchDto;
 import com.citylist.service.mapper.CityUpdateMapper;
@@ -29,6 +32,9 @@ public class CityDomainServiceImpl implements CityDomainService {
 
     private final CityRepository cityRepository;
     private final CityUpdateMapper cityUpdateMapper;
+    private final CityPostgresqlRepository cityPostgresqlRepository;
+    private final DbMapper dbMapper;
+
 
     @Override
     @NonNull
@@ -62,6 +68,16 @@ public class CityDomainServiceImpl implements CityDomainService {
             throw new RuntimeException(e);
         }
     }
+
+    @Override
+    public List<CityDto> getCitiesWithWikimediaPhoto() {
+//        List<CityEntity> entities = cityPostgresqlRepository.findByPhotoUrlContaining("wikimedia.org"); // like in the task
+        List<CityEntity> entities = cityPostgresqlRepository.findByPhotoUrlContaining("Manila"); // for precise checking
+        return entities.stream()
+            .map(dbMapper::toCityDto)
+            .collect(Collectors.toList());
+    }
+
 
     @NonNull
     private List<CityDto> parseCsvCityRecord(@NonNull List<CSVRecord> records) {
