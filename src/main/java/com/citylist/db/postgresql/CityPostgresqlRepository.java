@@ -1,6 +1,7 @@
 package com.citylist.db.postgresql;
 
 import com.citylist.db.postgresql.entity.CityEntity;
+import java.util.List;
 import lombok.NonNull;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -11,4 +12,7 @@ import org.springframework.stereotype.Repository;
 public interface CityPostgresqlRepository extends JpaRepository<CityEntity, Long> {
     @NonNull
     Page<CityEntity> findByNameStartingWithIgnoreCase(@NonNull String name, @NonNull Pageable pageable);
+
+    // SQL: SELECT * FROM city WHERE photo_url LIKE '%domain%'
+    List<CityEntity> findByPhotoUrlContaining(String domain);
 }

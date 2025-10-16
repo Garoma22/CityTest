@@ -2,6 +2,7 @@ package com.citylist.api;
 
 import com.citylist.service.dto.CityDto;
 import com.citylist.service.dto.CitySearchDto;
+import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -35,4 +36,8 @@ public interface CityApi {
     @PutMapping("/import")
     @PreAuthorize("hasRole('ALLOW_EDIT')")
     void handleCsvCityUpload(@RequestParam("file") MultipartFile file);
+
+    @GetMapping("/wikimedia")
+    @PreAuthorize("hasRole('ALLOW_READ')")
+    List<CityDto> getCitiesWithWikimediaPhoto();
 }

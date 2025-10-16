@@ -2,6 +2,7 @@ package com.citylist.service;
 
 import com.citylist.service.dto.CityDto;
 import com.citylist.service.dto.CitySearchDto;
+import java.util.List;
 import lombok.NonNull;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -20,4 +21,6 @@ public interface CityDomainService {
     CityDto get(@NonNull Long id);
 
     void upload(@NonNull InputStream inputStream);
+
+    List<CityDto> getCitiesWithWikimediaPhoto();
 }

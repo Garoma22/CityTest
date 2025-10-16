@@ -3,6 +3,7 @@ package com.citylist.api;
 import com.citylist.service.dto.CityDto;
 import com.citylist.service.dto.CitySearchDto;
 import com.citylist.service.CityDomainService;
+import java.util.List;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -42,5 +43,10 @@ public class CityController implements CityApi {
             // TODO handle exception
             throw new RuntimeException(e);
         }
+    }
+
+    @Override
+    public List<CityDto> getCitiesWithWikimediaPhoto() {
+        return cityDomainService.getCitiesWithWikimediaPhoto();
     }
 }
